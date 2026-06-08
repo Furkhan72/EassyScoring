@@ -1,0 +1,18 @@
+Flask==3.0.3
+
+
+for any pc to execute this project we need to do this  "pip install -r requirements.txt"
+
+
+
+to run the program follow the steps
+
+step1: open project folder 
+
+step2 : go to floder address select all address enter cmd
+
+step3 : when cmd will open the for the first time install this "pip install -r requirements.txt"
+
+step4: enter python app.py
+
+step 5 : it provide link click the press  and enter

@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EssayScoring</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="bg-slate-50 min-h-screen">
+
+<nav class="bg-white shadow px-8 py-4 flex justify-between">
+<h1 class="text-2xl font-bold text-indigo-600">EssayScoring</h1>
+
+<div>
+<a href="/dashboard" class="font-semibold hover:text-indigo-600">
+Dashboard
+</a>
+</div>
+</nav>
+
+<main class="max-w-7xl mx-auto p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+<section class="lg:col-span-2 space-y-6">
+
+<div class="bg-white p-6 rounded-2xl shadow border">
+<h2 class="text-lg font-semibold mb-4">Essay Submission</h2>
+
+<textarea id="essayInput"
+class="w-full h-80 p-4 border rounded-xl"
+placeholder="Write your essay here..."></textarea>
+
+<button onclick="analyzeEssay()"
+class="mt-4 w-full bg-indigo-600 text-white py-3 rounded-xl hover:bg-indigo-700">
+Analyze & Score
+</button>
+</div>
+
+<div id="feedbackPanel"
+class="bg-white p-6 rounded-2xl shadow border hidden">
+
+<h2 class="font-semibold mb-3">AI Feedback</h2>
+
+<div id="feedbackText"
+class="border-l-4 border-indigo-500 pl-4 italic text-slate-600">
+</div>
+</div>
+
+</section>
+
+<section class="space-y-6">
+
+<div class="bg-indigo-600 text-white p-8 rounded-2xl shadow-xl text-center">
+<p class="uppercase text-xs">Predicted Score</p>
+
+<h3 id="finalScore" class="text-6xl font-black mt-2">
+0<span class="text-2xl">/10</span>
+</h3>
+
+<p id="scoreLabel" class="mt-2 text-indigo-200">
+Pending Input
+</p>
+</div>
+
+<div class="bg-white p-6 rounded-2xl shadow border">
+
+<h3 class="font-bold mb-4">Text Analytics</h3>
+
+<div class="space-y-4">
+
+<div class="flex justify-between border-b pb-2">
+<span>Word Count</span>
+<span id="wordCount">0</span>
+</div>
+
+<div class="flex justify-between border-b pb-2">
+<span>Avg Sentence</span>
+<span id="avgSent">0</span>
+</div>
+
+<div class="flex justify-between">
+<span>Readability</span>
+<span id="readability">0</span>
+</div>
+
+</div>
+</div>
+
+<div class="bg-white p-6 rounded-2xl shadow border">
+<canvas id="analyticsChart"></canvas>
+</div>
+
+</section>
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

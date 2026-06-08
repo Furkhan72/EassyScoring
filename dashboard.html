@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-100 min-h-screen">
+
+<nav class="bg-white shadow px-8 py-4 flex justify-between">
+<h1 class="text-2xl font-bold text-indigo-600">Essay Dashboard</h1>
+
+<a href="/" class="font-semibold hover:text-indigo-600">
+Home
+</a>
+</nav>
+
+<div class="max-w-6xl mx-auto p-6">
+
+<div class="bg-white rounded-2xl shadow p-6">
+
+<h2 class="text-2xl font-bold mb-6">
+Submitted Essays
+</h2>
+
+<div id="essayContainer" class="space-y-4">
+
+<div class="text-gray-500">
+No essays submitted yet.
+</div>
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+async function loadHistory(){
+
+const response = await fetch("/history");
+const essays = await response.json();
+
+const container = document.getElementById("essayContainer");
+
+container.innerHTML = "";
+
+if(essays.length === 0){
+container.innerHTML = `
+<div class="text-gray-500">
+No essays submitted yet.
+</div>
+`;
+return;
+}
+
+essays.forEach((essay,index)=>{
+
+container.innerHTML += `
+<div class="border rounded-xl p-5 bg-slate-50 shadow-sm">
+
+<h3 class="font-bold text-lg text-indigo-600">
+Essay ${index + 1}
+</h3>
+
+<p class="mt-2 text-slate-700">
+${essay.essay}
+</p>
+
+<div class="mt-4 grid grid-cols-3 gap-4">
+
+<div class="bg-white p-3 rounded-lg border">
+<p class="text-sm text-gray-500">Score</p>
+<p class="font-bold text-xl">${essay.score}/10</p>
+</div>
+
+<div class="bg-white p-3 rounded-lg border">
+<p class="text-sm text-gray-500">Words</p>
+<p class="font-bold text-xl">${essay.words}</p>
+</div>
+
+<div class="bg-white p-3 rounded-lg border">
+<p class="text-sm text-gray-500">Feedback</p>
+<p class="font-semibold text-sm">${essay.feedback}</p>
+</div>
+
+</div>
+
+</div>
+`;
+});
+
+}
+
+loadHistory();
+
+</script>
+
+</body>
+</html>
